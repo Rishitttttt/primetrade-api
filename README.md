@@ -5,19 +5,19 @@ Scalable REST API with JWT Authentication, Role-Based Access Control, and a Vani
 ## Screenshots
 
 ### Login
-![Login](.github/screenshots/login.png)
+![Login](https://raw.githubusercontent.com/Rishitttttt/primetrade-api/assets/login.png)
 
 ### Register
-![Register](.github/screenshots/register.png)
+![Register](https://raw.githubusercontent.com/Rishitttttt/primetrade-api/assets/register.png)
 
 ### Dashboard
-![Dashboard](.github/screenshots/dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/Rishitttttt/primetrade-api/assets/dashboard.png)
 
 ### Task List
-![Tasks](.github/screenshots/tasks.png)
+![Tasks](https://raw.githubusercontent.com/Rishitttttt/primetrade-api/assets/tasks.png)
 
 ### API Documentation (Swagger)
-![Swagger](.github/screenshots/swagger.png)
+![Swagger](https://raw.githubusercontent.com/Rishitttttt/primetrade-api/assets/swagger.png)
 
 ---
 

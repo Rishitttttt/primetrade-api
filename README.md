@@ -2,6 +2,25 @@
 
 Scalable REST API with JWT Authentication, Role-Based Access Control, and a Vanilla JS frontend.
 
+## Screenshots
+
+### Login
+![Login](screenshots/login.png)
+
+### Register
+![Register](screenshots/register.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Task List
+![Tasks](screenshots/tasks.png)
+
+### API Documentation (Swagger)
+![Swagger](screenshots/swagger.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -14,10 +33,12 @@ Scalable REST API with JWT Authentication, Role-Based Access Control, and a Vani
 | Security | helmet, cors, express-rate-limit |
 | Frontend | Vanilla HTML/CSS/JS (zero build step) |
 
+---
+
 ## Quick Start
 
 ### Prerequisites
-- Node.js ≥ 18
+- Node.js >= 18
 - MongoDB running locally (`mongodb://localhost:27017`) or MongoDB Atlas URI
 
 ### Setup
@@ -30,14 +51,12 @@ npm install
 npm run dev
 ```
 
-API runs at: `http://localhost:5000`
-Swagger docs: `http://localhost:5000/api-docs`
+- API: `http://localhost:5000`
+- Swagger Docs: `http://localhost:5000/api-docs`
 
 ### Frontend
 
-Open `frontend/index.html` directly in your browser — no server needed.
-
-> If CORS issues occur locally, serve with: `npx serve frontend`
+Open `frontend/index.html` directly in your browser — no build step needed.
 
 ---
 
@@ -64,7 +83,7 @@ Open `frontend/index.html` directly in your browser — no server needed.
 
 **Query filters:** `?status=todo&priority=high&page=1&limit=10`
 
-### Example Request
+### Example Requests
 
 ```bash
 # Register
@@ -72,12 +91,12 @@ curl -X POST http://localhost:5000/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{"name":"Alice","email":"alice@test.com","password":"pass123"}'
 
-# Login → copy token
+# Login
 curl -X POST http://localhost:5000/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"alice@test.com","password":"pass123"}'
 
-# Create task
+# Create task (use token from login)
 curl -X POST http://localhost:5000/api/v1/tasks \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
@@ -109,6 +128,7 @@ _id, name, email (unique), password (hashed), role (user|admin), createdAt, upda
 ```
 _id, title, description, status (todo|in-progress|done), priority (low|medium|high),
 user (ref: User), createdAt, updatedAt
+
 Index: { user, status }
 ```
 
@@ -123,7 +143,7 @@ Index: { user, status }
 
 ### Caching (Redis — optional)
 ```js
-// Cache GET /tasks responses per user, invalidate on write
+// Cache GET /tasks per user, invalidate on write
 redis.get(`tasks:${userId}`) || fetchFromDB() + redis.setex(...)
 ```
 
@@ -133,13 +153,8 @@ Current monolith splits cleanly into:
 - `task-service` — CRUD, consumes auth via JWT
 - `api-gateway` — rate limiting, routing
 
-### Deployment
-```
-Docker → docker-compose (backend + mongo) → push to ECR → ECS Fargate
-```
-
+### Docker (optional)
 ```yaml
-# docker-compose.yml sketch
 services:
   api:
     build: ./backend
@@ -151,4 +166,4 @@ services:
 ```
 
 ### Logging
-Add **Winston** + ship logs to **CloudWatch / Datadog** for observability at scale.
+Morgan middleware logs all requests. Extend with **Winston** + ship to **CloudWatch / Datadog** for production observability.

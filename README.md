@@ -5,19 +5,19 @@ Scalable REST API with JWT Authentication, Role-Based Access Control, and a Vani
 ## Screenshots
 
 ### Login
-![Login](screenshots/login.png)
+![Login](.github/screenshots/login.png)
 
 ### Register
-![Register](screenshots/register.png)
+![Register](.github/screenshots/register.png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](.github/screenshots/dashboard.png)
 
 ### Task List
-![Tasks](screenshots/tasks.png)
+![Tasks](.github/screenshots/tasks.png)
 
 ### API Documentation (Swagger)
-![Swagger](screenshots/swagger.png)
+![Swagger](.github/screenshots/swagger.png)
 
 ---
 
